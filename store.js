@@ -31,13 +31,13 @@ var Store = (function () {
     { name: 'Caramel Frappe', category: 'Frappe', price: 15.20, image: 'IMS566/ZUS%20IMAGE/salted_caramel_frappe.png' }
   ];
 
-  var DEFAULT_USER = {
-    name: 'Azra Auni',
-    email: 'azraauni@example.com',
-    avatar: LOCAL_LOGO,
-    memberSince: 'March 2024',
-    homeOutlet: 'ZUS Coffee — Uitm Puncak Perdana, Selangor'
-  };
+ var DEFAULT_USER = {
+  name: 'Azra Auni',
+  email: 'azraauni@example.com',
+  avatar: 'IMS566/ZUS%20IMAGE/azra1.jpg',
+  memberSince: 'March 2024',
+  homeOutlet: 'ZUS Coffee — Uitm Puncak Perdana, Selangor'
+};
 
   /* ---------- Helpers ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
