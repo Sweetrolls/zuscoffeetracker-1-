@@ -13,8 +13,8 @@ var Store = (function () {
   var MENU = [
     // --- SIGNATURE ---
     { name: 'Spanish Latte', category: 'Signature', price: 11.20, temperature: ['Hot', 'Iced'], beans: ['Boss', 'Lydia'], image: 'IMS566/ZUS%20IMAGE/spanish_latte.png' },
-    { name: 'CEO Latte', category: 'Signature', price: 9.90, temperature: ['Hot', 'Iced'], beans: ['Boss', 'Lydia'], image: 'IMS566/ZUS%20IMAGE/CEO.png' },
-    { name: 'Buttercreme Latte', category: 'Signature', price: 11.20, temperature: ['Hot', 'Iced'], image: 'IMS566/ZUS%20IMAGE/buttercreme.png' },
+    { name: 'CEO Latte', category: 'Signature', price: 9.90, temperature: ['Hot', 'Iced'], beans: ['Boss', 'Lydia'], image: 'IMS566/ZUS%20IMAGE/ceo_latte.png' },
+    { name: 'Buttercreme Latte', category: 'Signature', price: 11.20, temperature: ['Hot', 'Iced'], image: 'IMS566/ZUS%20IMAGE/Iced_Buttercreme_Latte.png' },
     // --- CLASSIC ---
     { name: 'Americano', category: 'Classic', price: 6.90, temperature: ['Hot', 'Iced'], beans: ['Boss', 'Lydia'], image: 'IMS566/ZUS%20IMAGE/Americano.png' },
     { name: 'Cappuccino', category: 'Classic', price: 10.20, temperature: ['Hot', 'Iced'], beans: ['Boss', 'Lydia'], image: 'IMS566/ZUS%20IMAGE/cappuccino.png' },
