@@ -34,7 +34,7 @@ var Store = (function () {
  var DEFAULT_USER = {
   name: 'Azra Auni',
   email: 'azraauni@example.com',
-  avatar: 'IMS566/ZUS%20IMAGE/azra1.jpg',
+  avatar: 'IMS566/ZUS%20IMAGE/azra_1.jpg',
   memberSince: 'March 2024',
   homeOutlet: 'ZUS Coffee — Uitm Puncak Perdana, Selangor'
 };
