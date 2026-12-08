@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Purchase — ZUS Coffee Tracker</title>
+  <link rel="icon" type="image/jpeg" href="/images_(1).jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-host"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Add Purchase</h1>
+        <p class="sub">Log your ZUS Coffee order — pick a drink, set the size and price.</p>
+      </div>
+      <a class="btn ghost" href="history.html"><i data-lucide="clipboard-list"></i>View History</a>
+    </div>
+
+    <div class="grid-38">
+
+      <!-- Left: menu picker -->
+      <div class="card" style="position:sticky; top:90px;">
+        <h3><i data-lucide="cup-soda"></i>ZUS Menu</h3>
+        <p class="card-sub">Tap a drink to auto-fill the form.</p>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+
+      <!-- Right: form + preview -->
+      <div>
+        <div class="preview-card" id="preview-card" style="margin-bottom:18px;">
+          <img id="pv-img" src="https://images.pexels.com/photos/33029960/pexels-photo-33029960.jpeg?auto=compress&cs=tinysrgb&w=300" alt="Drink preview" />
+          <div>
+            <span class="badge" id="pv-badge" style="margin-bottom:6px;"><i data-lucide="tag"></i>Latte</span>
+            <div class="pv-name" id="pv-name">Select a drink</div>
+            <div class="pv-price" id="pv-price">RM 0.00</div>
+            <div class="pv-meta" id="pv-meta">Auto-calculated from the menu — adjust below if needed.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i data-lucide="pencil-line"></i>Order Details</h3>
+          <p class="card-sub">All fields marked required must be filled.</p>
+
+          <form id="purchase-form" novalidate>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="f-drink">Drink Name *</label>
+                <select id="f-drink" required></select>
+              </div>
+              <div class="field">
+                <label for="f-category">Category *</label>
+                <input type="text" id="f-category" readonly />
+              </div>
+           <!-- Pilihan Flavour (Muncul untuk kategori Classic) -->
+<div class="form-group" id="flavour-group" style="display: none; margin-top: 12px;">
+  <label class="form-label">Flavour</label>
+  <div id="flavour-options" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+</div>
+
+<!-- Pilihan Beans (Muncul untuk kategori Classic) -->
+<div class="form-group" id="beans-group" style="display: none; margin-top: 12px;">
+  <label class="form-label">Coffee Beans</label>
+  <div id="beans-options" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+</div>
+              <div class="field">
+                <label for="f-price">Price (RM) *</label>
+                <input type="number" id="f-price" step="0.10" min="0" required />
+              </div>
+              <div class="field">
+                <label for="f-date">Date *</label>
+                <input type="date" id="f-date" required />
+              </div>
+              <div class="field span-2">
+                <label for="f-notes">Notes (optional)</label>
+                <textarea id="f-notes" rows="3" placeholder="e.g. Extra shot, oat milk, less sugar…"></textarea>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;">
+              <button type="submit" class="btn gold"><i data-lucide="check"></i>Save Purchase</button>
+              <button type="reset" class="btn ghost"><i data-lucide="rotate-ccw"></i>Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/add.js"></script>
+</body>
+</html>

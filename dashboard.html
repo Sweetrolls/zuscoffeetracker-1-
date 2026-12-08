@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ZUS Coffee Tracker</title>
+  <link rel="icon" type="image/jpeg" href="/images_(1).jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-host"></div>
+
+  <main class="page">
+
+    <!-- Budget alert banners appear here -->
+    <div id="banner-host"></div>
+
+    <div class="page-head">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="sub" id="greeting">Your coffee month at a glance.</p>
+      </div>
+      <a class="btn gold" href="add.html"><i data-lucide="plus"></i>Log a Cup</a>
+    </div>
+
+    <!-- Hero banner -->
+    <div class="preview-card" style="margin-bottom:24px; padding:0; overflow:hidden; display:grid; grid-template-columns: 1fr 1.1fr; min-height:200px;">
+      <img src="/images_(2).jpg"
+           alt="ZUS Coffee café interior" style="width:100%; height:100%; object-fit:cover; border:0; border-radius:0;" />
+      <div style="padding:28px 26px; display:flex; flex-direction:column; justify-content:center;">
+        <span class="badge" style="align-self:flex-start; margin-bottom:10px;"><i data-lucide="sparkles"></i>This Month</span>
+        <div class="pv-name" id="hero-title">Sip, track, save.</div>
+        <div class="pv-price" id="hero-stat">0 cups · RM 0.00</div>
+        <div class="pv-meta" id="hero-caption">Keep logging your cups to see your month take shape.</div>
+      </div>
+    </div>
+
+    <!-- KPI cards -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-icon navy"><i data-lucide="coffee"></i></div>
+        <div><div class="kpi-value" id="kpi-cups">0</div><div class="kpi-label">Cups This Month</div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon gold"><i data-lucide="wallet"></i></div>
+        <div><div class="kpi-value" id="kpi-spent">RM 0.00</div><div class="kpi-label">Total Spent</div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon green"><i data-lucide="piggy-bank"></i></div>
+        <div><div class="kpi-value" id="kpi-remaining">RM 0.00</div><div class="kpi-label">Remaining Budget</div></div>
+      </div>
+      <div class="kpi fav">
+        <img class="fav-thumb" id="kpi-fav-img" src="" alt="Favorite drink" onerror="this.style.display='none'" />
+        <div>
+          <div class="kpi-label"><i data-lucide="heart"></i>Favorite Drink</div>
+          <div class="kpi-value" id="kpi-fav">—</div>
+          <span class="badge" id="kpi-fav-count">0 cups</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget widget -->
+    <div class="budget-widget" style="margin-bottom:24px;">
+      <div class="bw-top">
+        <div>
+          <div class="bw-amount"><span id="bw-spent">RM 0.00</span> <small>spent of <span id="bw-budget">RM 100.00</span></small></div>
+          <div class="bw-caption" id="bw-caption">Monthly coffee budget</div>
+        </div>
+        <div class="bw-pct" id="bw-pct">0%</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="bw-fill"></div></div>
+      <div class="bw-legend"><span id="bw-left">RM 100.00 left</span><span id="bw-days">—</span></div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid-2">
+      <div class="card">
+        <h3><i data-lucide="bar-chart-3"></i>Cup Trends</h3>
+        <p class="card-sub">Cups logged per week this month.</p>
+        <div class="chart-canvas-wrap"><canvas id="chart-trend"></canvas></div>
+      </div>
+      <div class="card">
+        <h3><i data-lucide="pie-chart"></i>Drink Breakdown</h3>
+        <p class="card-sub">Where your cups go by category.</p>
+        <div class="chart-canvas-wrap"><canvas id="chart-category"></canvas></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

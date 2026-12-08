@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Membership — ZUS Coffee Tracker</title>
+  <link rel="icon" type="image/jpeg" href="/images_(1).jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-host"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Profile &amp; Membership</h1>
+        <p class="sub">Your details and your Coffee Lover journey.</p>
+      </div>
+    </div>
+
+    <!-- Profile hero -->
+    <div class="profile-hero" style="margin-bottom:24px;">
+      <img class="profile-avatar" id="p-avatar" src="" alt="User avatar" />
+      <div style="flex:1; min-width:220px;">
+        <div class="ph-name" id="p-name">—</div>
+        <div class="ph-meta">
+          <span><i data-lucide="mail"></i><span id="p-email">—</span></span>
+          <span><i data-lucide="map-pin"></i><span id="p-outlet">—</span></span>
+          <span><i data-lucide="calendar"></i>Member since <span id="p-since">—</span></span>
+        </div>
+      </div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <div style="text-align:center; background:rgba(255,255,255,0.08); border-radius:14px; padding:16px 22px;">
+          <div style="font-size:30px; font-weight:800; color:var(--gold);" id="p-total-cups">0</div>
+          <div style="font-size:12px; font-weight:700; color:rgba(255,255,255,0.7);">TOTAL CUPS (ALL TIME)</div>
+        </div>
+        <div class="fav-badge">
+          <img id="p-fav-img" src="" alt="Favorite drink" onerror="this.style.display='none'" />
+          <div>
+            <div class="fav-label"><i data-lucide="heart"></i>Absolute Favorite</div>
+            <div class="fav-name" id="p-fav">—</div>
+            <span class="badge" id="p-fav-count">0 cups</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-38">
+
+      <!-- Edit profile -->
+      <div class="card" style="position:sticky; top:90px;">
+        <h3><i data-lucide="user-pen"></i>Edit Details</h3>
+        <p class="card-sub">Update how your profile appears.</p>
+        <form id="profile-form" novalidate>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="pf-name">Full Name</label>
+            <input type="text" id="pf-name" required />
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="pf-email">Email</label>
+            <input type="email" id="pf-email" required />
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="pf-outlet">Home Outlet</label>
+            <input type="text" id="pf-outlet" />
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="pf-avatar">Avatar Image URL</label>
+            <input type="url" id="pf-avatar" placeholder="https://…" />
+          </div>
+          <button class="btn gold" type="submit" style="width:100%;"><i data-lucide="save"></i>Save Profile</button>
+        </form>
+      </div>
+
+      <!-- Membership tiers -->
+      <div>
+        <div class="card" style="margin-bottom:18px;">
+          <h3><i data-lucide="trophy"></i>Cup Milestone Tracker</h3>
+          <div id="p-fav-empty" class="banner warn" style="display:none; margin:0 0 14px;"><i data-lucide="heart"></i><span>Log a few cups to reveal your absolute favorite drink badge.</span></div>
+          <p class="card-sub">Earn badges as your lifetime cup count grows.</p>
+
+          <div class="milestone-track"><div class="milestone-fill" id="ms-fill"></div></div>
+          <div class="milestone-dots" id="ms-dots"></div>
+          <p style="text-align:center; color:var(--muted); font-size:13.5px; font-weight:600;" id="ms-caption">—</p>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier bronze" id="tier-bronze">
+            <div class="tier-icon"><i data-lucide="medal"></i></div>
+            <h4>Bronze Sipper</h4>
+            <p>5 cups</p>
+          </div>
+          <div class="tier silver" id="tier-silver">
+            <div class="tier-icon"><i data-lucide="award"></i></div>
+            <h4>Silver Brewer</h4>
+            <p>15 cups</p>
+          </div>
+          <div class="tier gold" id="tier-gold">
+            <div class="tier-icon"><i data-lucide="crown"></i></div>
+            <h4>Gold Coffee Lover</h4>
+            <p>30 cups</p>
+          </div>
+          <div class="tier platinum" id="tier-platinum">
+            <div class="tier-icon"><i data-lucide="gem"></i></div>
+            <h4>Platinum CEO</h4>
+            <p>60 cups</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

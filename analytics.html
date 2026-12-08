@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics &amp; Budget — ZUS Coffee Tracker</title>
+  <link rel="icon" type="image/jpeg" href="/images_(1).jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="navbar-host"></div>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1>Analytics &amp; Budget</h1>
+        <p class="sub">Understand your spending habits and tune your monthly limit.</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="kpi">
+        <div class="kpi-icon gold"><i data-lucide="trending-up"></i></div>
+        <div><div class="kpi-value" id="a-avg">RM 0.00</div><div class="kpi-label">Avg. Price / Cup</div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon navy"><i data-lucide="calendar-check"></i></div>
+        <div><div class="kpi-value" id="a-perweek">0</div><div class="kpi-label">Cups / Week (avg)</div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon red"><i data-lucide="flame"></i></div>
+        <div><div class="kpi-value" id="a-projection">RM 0.00</div><div class="kpi-label">Projected Month-End Spend</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card">
+        <h3><i data-lucide="cup-soda"></i>Spending by Drink</h3>
+        <p class="card-sub">Total RM spent per drink this month.</p>
+        <div class="chart-canvas-wrap"><canvas id="chart-spend-drink"></canvas></div>
+      </div>
+      <div class="card">
+        <h3><i data-lucide="chart-line"></i>Daily Spending</h3>
+        <p class="card-sub">RM spent per day this month.</p>
+        <div class="chart-canvas-wrap"><canvas id="chart-daily"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid-38" style="margin-top:18px;">
+      <!-- Budget settings -->
+      <div class="card" style="position:sticky; top:90px;">
+        <h3><i data-lucide="settings-2"></i>Budget Settings</h3>
+        <p class="card-sub">Your limits apply to the current calendar month.</p>
+        <form id="budget-form" novalidate>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="s-budget">Monthly Budget (RM)</label>
+            <input type="number" id="s-budget" min="10" step="5" required />
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="s-threshold">Warning Threshold (%)</label>
+            <select id="s-threshold">
+              <option value="70">70% — warn early</option>
+              <option value="80" selected>80% — recommended</option>
+              <option value="90">90% — warn late</option>
+            </select>
+          </div>
+          <button class="btn gold" type="submit" style="width:100%;"><i data-lucide="save"></i>Save Settings</button>
+        </form>
+      </div>
+
+      <!-- Category spend list -->
+      <div class="card">
+        <h3><i data-lucide="list"></i>Category Breakdown</h3>
+        <p class="card-sub">Cups and spending per category this month.</p>
+        <div class="table-wrap" style="box-shadow:none; border:1px solid var(--line);">
+          <table class="data" style="min-width:520px;">
+            <thead><tr><th>Category</th><th>Cups</th><th>Spent</th><th>Share</th></tr></thead>
+            <tbody id="cat-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>
