@@ -28,7 +28,7 @@ var Store = (function () {
     { name: 'Cappuccino', category: 'Classic', price: 10.20, 
       temperature: ['Hot', 'Iced'],
       beans: ['Boss', 'Lydia'],
-      image: 'IMS566/ZUS%20IMAGE/cappucino.png' },
+      image: 'IMS566/ZUS%20IMAGE/cappuccino.png' },
     { name: 'Latte', category: 'Classic', price: 16.90, 
       flavours: ['None', 'Caramel', 'Vanilla', 'Hazelnut'],
       beans: ['Boss', 'Lydia'],
