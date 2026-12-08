@@ -5,7 +5,7 @@
   lucide.createIcons();
 
   var MENU = Store.MENU;
-  var FALLBACK_IMAGE = '/images_(2).jpg';
+ var FALLBACK_IMAGE = 'IMS566/ZUS%20IMAGE/images%20(2).jpg';
   var selected = MENU[0];
 
   function imagePath(drink) {
