@@ -13,48 +13,48 @@ var Store = (function () {
     // --- SIGNATURE ---
     { name: 'Spanish Latte', category: 'Signature', price: 11.20, temperature: ['Hot', 'Iced'],
      beans: ['Boss', 'Lydia'],
-      image: 'IMS566/ZUS IMAGE/spanish_latte.png' },
+      image: 'IMS566/ZUS%20IMAGE/spanish_latte.png' },
     { name: 'CEO Latte', category: 'Signature', price: 9.90, temperature: ['Hot', 'Iced'],
      beans: ['Boss', 'Lydia'],
-      image: 'IMS566/ZUS IMAGE/spanish_latte.png' },
+      image: 'IMS566/ZUS%20IMAGE/CEO.png' },
     { name: 'Buttercreme Latte', category: 'Signature', price: 11.20, temperature: ['Hot', 'Iced'],
-      image: 'IMS566/ZUS IMAGE/spanish_latte.png' },
+      image: 'IMS566/ZUS%20IMAGE/buttercreme.png' },
 
    // --- CLASSIC ---
     { name: 'Americano', category: 'Classic', price: 6.90, 
       temperature: ['Hot', 'Iced'], 
       beans: ['Boss', 'Lydia'],
-      image: 'IMS566/ZUS IMAGE/Americano.png' },
+      image: 'IMS566/ZUS%20IMAGE/Americano.png' },
     { name: 'Cappuccino', category: 'Classic', price: 10.20, 
       temperature: ['Hot', 'Iced'],
       beans: ['Boss', 'Lydia'],
-      image: 'IMS566/ZUS IMAGE/Americano.png' },
+      image: 'IMS566/ZUS%20IMAGE/cappucino.png' },
     { name: 'Latte', category: 'Classic', price: 16.90, 
       flavours: ['None', 'Caramel', 'Vanilla', 'Hazelnut'],
       beans: ['Boss', 'Lydia'],
-      image: 'IMS566/ZUS IMAGE/spanish_latte.png' },
+      image: 'IMS566/ZUS%20IMAGE/iced_latte.png' },
     { name: 'Caramel Macchiato', category: 'Classic', price: 12.90, 
       beans: ['Boss', 'Lydia'],
-      image: 'IMS566/ZUS IMAGE/spanish_latte.png' },
+      image: 'IMS566/ZUS%20IMAGE/caramel_macchiato.png' },
 
     // --- MATCHA ---
     { name: 'Matcha Latte', category: 'Matcha', price: 12.20, temperature: ['Hot', 'Iced'], 
-      image: 'IMS566/ZUS IMAGE/Iced_Matcha_Latte.png' },
+      image: 'IMS566/ZUS%20IMAGE/Iced_Matcha_Latte.png' },
     { name: 'Strawberry Matcha', category: 'Matcha', price: 14.20, temperature: ['Iced'], 
-      image: '/Iced_Matcha_Latte.png' },
+      image: 'IMS566/ZUS%20IMAGE/Matcha_Strawberry_Latte.png' },
     { name: 'Not Pistachio', category: 'Matcha', price: 13.20, temperature: ['Iced'], 
-      image: 'IMS566/ZUS IMAGE/Iced_Matcha_Latte.png' },    
+      image: 'IMS566/ZUS%20IMAGE/Not_Pistachio_Latte.png' },    
 
     // --- CHOCOLATE ---
     { name: 'Chocolate', category: 'Chocolate', price: 13.90, temperature: ['Hot', 'Iced'],
      flavours: ['None', 'Caramel', 'Vanilla', 'Hazelnut'],
-      image: 'IMS566/ZUS IMAGE/australian_chocolate.png' },
+      image: 'IMS566/ZUS%20IMAGE/australian_chocolate.png' },
 
     // --- FRAPPE ---
     { name: 'Chocolate Frappe', category: 'Frappe', price: 15.90, 
-      image: 'IMS566/ZUS IMAGE/double_choc_frappe.png' },
+      image: 'IMS566/ZUS%20IMAGE/double_choc_frappe.png' },
     { name: 'Caramel Frappe', category: 'Frappe', price: 15.20, 
-      image: 'IMS566/ZUS IMAGE/double_choc_frappe.png' }
+      image: 'IMS566/ZUS%20IMAGE/double_choc_frappe.png' }
   ];
 
   var DEFAULT_USER = {
