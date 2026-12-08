@@ -8,7 +8,6 @@
   var catEl = document.getElementById('filter-category');
   var monthEl = document.getElementById('filter-month');
 
-  /* Month options from actual data */
   (function fillMonths() {
     var seen = {};
     Store.getPurchases().forEach(function (p) {
@@ -29,7 +28,7 @@
     for (var i = 0; i < Store.MENU.length; i++) {
       if (Store.MENU[i].name === drinkName) return Store.MENU[i].image;
     }
-    return 'https://images.pexels.com/photos/2638020/pexels-photo-2638020.jpeg?auto=compress&cs=tinysrgb&w=120';
+    return 'IMS566/ZUS%20IMAGE/images_(2).jpg';
   }
 
   function filtered() {
@@ -65,7 +64,6 @@
     lucide.createIcons();
   }
 
-  /* Edit modal */
   var editBackdrop = document.getElementById('edit-backdrop');
   var editingId = null;
 
@@ -87,8 +85,7 @@
       editBackdrop.style.display = 'grid';
     } else if (btn.dataset.act === 'del') {
       editingId = id;
-      document.getElementById('del-msg').textContent =
-        '"' + p.drink + '" (' + Store.fmtDate(p.date) + ') will be permanently removed from your history.';
+      document.getElementById('del-msg').textContent = '"' + p.drink + '" (' + Store.fmtDate(p.date) + ') will be permanently removed from your history.';
       document.getElementById('del-backdrop').style.display = 'grid';
     }
   });
@@ -111,7 +108,6 @@
     App.toast('Purchase updated.');
   });
 
-  /* Delete modal */
   var delBackdrop = document.getElementById('del-backdrop');
   document.getElementById('del-cancel').addEventListener('click', function () { delBackdrop.style.display = 'none'; });
   document.getElementById('del-confirm').addEventListener('click', function () {

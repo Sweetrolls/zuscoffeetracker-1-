@@ -5,7 +5,7 @@
   lucide.createIcons();
 
   var MENU = Store.MENU;
- var FALLBACK_IMAGE = 'IMS566/ZUS%20IMAGE/images%20(2).jpg';
+  var FALLBACK_IMAGE = 'IMS566/ZUS%20IMAGE/images_(2).jpg';
   var selected = MENU[0];
 
   function imagePath(drink) {
@@ -18,7 +18,6 @@
     return 'Regular';
   }
 
-  /* Build menu cards */
   var grid = document.getElementById('menu-grid');
   grid.innerHTML = MENU.map(function (m, i) {
     return '<button type="button" class="drink-card' + (i === 0 ? ' selected' : '') + '" data-i="' + i + '">' +
@@ -27,7 +26,6 @@
       '</button>';
   }).join('');
 
-  /* Build drink select */
   var drinkSel = document.getElementById('f-drink');
   drinkSel.innerHTML = MENU.map(function (m) { return '<option value="' + m.name + '">' + m.name + ' — ' + Store.money(m.price) + '</option>'; }).join('');
 
@@ -63,13 +61,11 @@
       host.innerHTML = '';
       return;
     }
-
     group.style.display = '';
     host.innerHTML = '';
     host.style.display = 'flex';
     host.style.flexWrap = 'wrap';
     host.style.gap = '8px';
-
     options.forEach(function (option) {
       var button = document.createElement('button');
       var active = option === activeValue;
@@ -84,9 +80,7 @@
       button.style.font = '600 13px Plus Jakarta Sans, Segoe UI, sans-serif';
       button.style.cursor = 'pointer';
       button.style.transition = 'all .2s ease';
-      button.addEventListener('click', function () {
-        onSelect(option);
-      });
+      button.addEventListener('click', function () { onSelect(option); });
       host.appendChild(button);
     });
   }
@@ -109,7 +103,6 @@
       selectedFlavour = '';
       renderPills(flavourGroup, flavourOptions, null, '', setFlavour);
     }
-
     if (Array.isArray(selected.beans) && selected.beans.length) {
       selectedBeans = selected.beans[0];
       renderPills(beansGroup, beansOptions, selected.beans, selectedBeans, setBeans);
@@ -162,7 +155,6 @@
   syncCustomizationOptions();
   updatePreview();
 
-  /* Submit */
   document.getElementById('purchase-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var price = parseFloat(priceInput.value);

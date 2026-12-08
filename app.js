@@ -1,7 +1,4 @@
-/* ============================================================
-   app.js — Shared shell: navbar, active link, guard, toast
-   ============================================================ */
-
+// icon in shared navigation
 var App = (function () {
 
   function navbarHTML(active) {
@@ -20,7 +17,7 @@ var App = (function () {
       '<nav class="topbar">' +
       '  <div class="topbar-inner">' +
       '    <a class="brand" href="dashboard.html">' +
-      '      <span class="brand-badge logo-badge"><img src="IMS566/ZUS IMAGE/images (1).jpg" alt="ZUS Coffee logo" /></span>' +
+      '      <span class="brand-badge logo-badge"><img src="IMS566/ZUS%20IMAGE/images_(1).jpg" alt="ZUS Coffee logo" /></span>' +
       '      <span class="brand-text">ZUS <em>Tracker</em></span>' +
       '    </a>' +
       '    <div class="nav-links">' + items + '</div>' +
