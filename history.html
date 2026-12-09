@@ -4,57 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Purchase History — ZUS Coffee Tracker</title>
-  <link rel="icon" type="image/jpeg" href="IMS566/ZUS%20IMAGE/images_(1).jpg" />
+  <link rel="icon" type="image/jpeg" href="IMS566/ZUS IMAGE/images (1).jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="navbar-host"></div>
+
   <main class="page">
     <div class="page-head">
-      <div><h1>Purchase History</h1><p class="sub">Every logged cup, organized by your chosen period.</p></div>
+      <div>
+        <h1>Purchase History</h1>
+        <p class="sub">Search, filter, edit or delete every logged cup.</p>
+      </div>
       <a class="btn gold" href="add.html"><i data-lucide="plus"></i>Log a Cup</a>
     </div>
 
-    <section class="period-panel history-period-panel" aria-label="Filter purchase history by period">
-      <div class="period-toolbar">
-        <div class="period-tabs" role="tablist" aria-label="Period">
-          <button type="button" class="period-tab" data-period="day" role="tab">Day</button>
-          <button type="button" class="period-tab" data-period="month" role="tab">Month</button>
-          <button type="button" class="period-tab" data-period="year" role="tab">Year</button>
-        </div>
-        <div class="date-nav">
-          <button type="button" class="date-arrow" id="period-prev" aria-label="Previous period"><i data-lucide="chevron-left"></i></button>
-          <strong id="period-label" aria-live="polite"></strong>
-          <button type="button" class="date-arrow" id="period-next" aria-label="Next period"><i data-lucide="chevron-right"></i></button>
-        </div>
+    <div class="toolbar">
+      <div class="search-box">
+        <i data-lucide="search"></i>
+        <input type="text" id="search" placeholder="Search drink or notes…" />
       </div>
-    </section>
-
-    <section class="history-summary" aria-live="polite">
-      <div><span class="summary-eyebrow" id="summary-period">Selected period</span><h2>Period summary</h2></div>
-      <div class="summary-values"><div><strong id="history-cups">0</strong><span>Total Cups</span></div><div><strong id="history-spend">RM 0.00</strong><span>Total Spend</span></div></div>
-    </section>
-
-    <div class="toolbar history-toolbar">
-      <div class="search-box"><i data-lucide="search"></i><input type="text" id="search" placeholder="Search drink or notes…" /></div>
-      <select id="filter-category" aria-label="Filter by category">
-        <option value="">All categories</option><option>Signature</option><option>Classic</option><option>Latte</option><option>Coffee</option><option>Frappe</option><option>Matcha</option><option>Chocolate</option>
+      <select id="filter-category">
+        <option value="">All categories</option>
+        <option>Latte</option>
+        <option>Coffee</option>
+        <option>Frappe</option>
+        <option>Matcha</option>
+        <option>Chocolate</option>
+      </select>
+      <select id="filter-month">
+        <option value="">All months</option>
       </select>
     </div>
 
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Drink</th><th>Category</th><th>Size</th><th>Price</th><th>Date / Time</th><th>Notes</th><th style="text-align:right;">Actions</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Drink</th><th>Category</th><th>Size</th><th>Price</th><th>Date</th><th>Notes</th><th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
         <tbody id="history-body"></tbody>
       </table>
     </div>
+
   </main>
 
+  <!-- Edit modal -->
   <div class="modal-backdrop" id="edit-backdrop" style="display:none;">
     <div class="modal">
-      <h3>Edit Purchase</h3><p>Update the details of this order.</p>
+      <h3>Edit Purchase</h3>
+      <p>Update the details of this order.</p>
       <form id="edit-form" novalidate>
         <div class="form-grid" style="margin-top:16px;">
           <div class="field span-2"><label for="e-drink">Drink Name</label><input type="text" id="e-drink" required /></div>
@@ -64,17 +66,28 @@
           <div class="field"><label for="e-date">Date</label><input type="date" id="e-date" required /></div>
           <div class="field span-2"><label for="e-notes">Notes</label><textarea id="e-notes" rows="2"></textarea></div>
         </div>
-        <div class="modal-actions"><button type="button" class="btn ghost" id="edit-cancel">Cancel</button><button type="submit" class="btn gold">Save Changes</button></div>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost" id="edit-cancel">Cancel</button>
+          <button type="submit" class="btn gold">Save Changes</button>
+        </div>
       </form>
     </div>
   </div>
+
+  <!-- Delete confirm modal -->
   <div class="modal-backdrop" id="del-backdrop" style="display:none;">
-    <div class="modal"><h3>Delete this purchase?</h3><p id="del-msg">This entry will be permanently removed from your history.</p>
-      <div class="modal-actions"><button type="button" class="btn ghost" id="del-cancel">Cancel</button><button type="button" class="btn danger" id="del-confirm"><i data-lucide="trash-2"></i>Delete</button></div>
+    <div class="modal">
+      <h3>Delete this purchase?</h3>
+      <p id="del-msg">This entry will be permanently removed from your history.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="del-cancel">Cancel</button>
+        <button type="button" class="btn danger" id="del-confirm"><i data-lucide="trash-2"></i>Delete</button>
+      </div>
     </div>
   </div>
 
   <script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="store.js"></script>
   <script src="app.js"></script>
   <script src="history.js"></script>
