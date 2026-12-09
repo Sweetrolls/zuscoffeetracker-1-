@@ -1,64 +1,114 @@
-/* dashboard.js — period-based coffee calendar, cup collage and spending stats */
+/* dashboard.js — KPIs, budget widget, banners, charts */
 (function () {
   if (!Store.requireAuth()) return;
   App.initShell('dashboard');
-  var all = Store.getPurchases();
-  var period = 'month';
-  var view = 'calendar';
-  var anchor = new Date();
-  anchor.setHours(0,0,0,0);
-  var visual = document.getElementById('period-visual');
-  var imageFallback = 'IMS566/ZUS%20IMAGE/images_(2).jpg';
+  lucide.createIcons();
 
-  function key(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
-  function localDate(iso) { return new Date(iso + 'T00:00:00'); }
-  function imageFor(p) { var item = Store.MENU.find(function(m){return m.name === p.drink;}); return item && item.image ? item.image : imageFallback; }
-  function label() {
-    if (period === 'day') return anchor.toLocaleDateString('en-MY',{month:'short',day:'numeric',year:'numeric'});
-    if (period === 'week') { var start = new Date(anchor); start.setDate(start.getDate()-((start.getDay()+6)%7)); var end = new Date(start); end.setDate(start.getDate()+6); return start.toLocaleDateString('en-MY',{day:'numeric',month:'short'}) + ' – ' + end.toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'}); }
-    if (period === 'month') return anchor.toLocaleDateString('en-MY',{month:'short',year:'numeric'});
-    return String(anchor.getFullYear());
+  var now = new Date();
+  var list = Store.monthPurchases(now.getFullYear(), now.getMonth());
+  var t = Store.totals(list);
+  var budget = Store.getBudget();
+  var threshold = Store.getThreshold();
+  var pct = budget > 0 ? (t.spent / budget) * 100 : 0;
+
+  /* Greeting */
+  var hour = now.getHours();
+  var hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('greeting').textContent = hello + ', ' + Store.getUser().name.split(' ')[0] + ' — here is your coffee month so far.';
+
+  /* Hero */
+  document.getElementById('hero-stat').textContent = t.cups + (t.cups === 1 ? ' cup' : ' cups') + ' · ' + Store.money(t.spent);
+  document.getElementById('hero-caption').textContent = t.fav !== '—'
+    ? 'Your go-to this month: ' + t.fav + '. ' + Store.money(Math.max(budget - t.spent, 0)) + ' of budget left.'
+    : 'Keep logging your cups to see your month take shape.';
+
+  /* KPIs */
+  document.getElementById('kpi-cups').textContent = t.cups;
+  document.getElementById('kpi-spent').textContent = Store.money(t.spent);
+  document.getElementById('kpi-remaining').textContent = Store.money(Math.max(budget - t.spent, 0));
+  /* Favorite drink highlight */
+  var favImg = document.getElementById('kpi-fav-img');
+  var favCount = document.getElementById('kpi-fav-count');
+  if (t.fav !== '—') {
+    var favEntry = Store.MENU.find(function (m) { return m.name === t.fav; });
+    if (favEntry && favImg) favImg.src = favEntry.image;
+    favCount.textContent = t.byDrink[t.fav] + (t.byDrink[t.fav] === 1 ? ' cup' : ' cups') + ' this month';
+  } else {
+    favImg.style.display = 'none';
+    favCount.style.display = 'none';
   }
-  function matchesPeriod(p) {
-    var d = localDate(p.date);
-    if (period === 'day') return p.date === key(anchor);
-    if (period === 'week') { var start=new Date(anchor); start.setDate(start.getDate()-((start.getDay()+6)%7)); var end=new Date(start); end.setDate(end.getDate()+7); return d>=start && d<end; }
-    if (period === 'month') return d.getFullYear()===anchor.getFullYear() && d.getMonth()===anchor.getMonth();
-    return d.getFullYear()===anchor.getFullYear();
+  document.getElementById('kpi-fav').textContent = t.fav;
+
+  /* Budget widget */
+  document.getElementById('bw-spent').textContent = Store.money(t.spent);
+  document.getElementById('bw-budget').textContent = Store.money(budget);
+  document.getElementById('bw-pct').textContent = Math.round(pct) + '%';
+  var fill = document.getElementById('bw-fill');
+  fill.style.width = Math.min(pct, 100) + '%';
+  fill.classList.toggle('warn', pct >= threshold && pct < 100);
+  fill.classList.toggle('danger', pct >= 100);
+  document.getElementById('bw-left').textContent =
+    pct >= 100 ? Store.money(t.spent - budget) + ' over budget' : Store.money(budget - t.spent) + ' left';
+  var lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  document.getElementById('bw-days').textContent = (lastDay - now.getDate()) + ' days left this month';
+
+  /* Alert banners */
+  var host = document.getElementById('banner-host');
+  if (pct >= 100) {
+    host.innerHTML = '<div class="banner danger"><i data-lucide="octagon-alert"></i><span>Budget exceeded! You have spent ' +
+      Store.money(t.spent - budget) + ' over your ' + Store.money(budget) + ' monthly limit. Consider pausing those extra cups.</span></div>';
+  } else if (pct >= threshold) {
+    host.innerHTML = '<div class="banner warn"><i data-lucide="triangle-alert"></i><span>Heads up — you have used ' + Math.round(pct) +
+      '% of your monthly budget (' + Store.money(t.spent) + ' of ' + Store.money(budget) + '). Only ' + Store.money(budget - t.spent) + ' left.</span></div>';
+  } else {
+    host.innerHTML = '<div class="banner okay"><i data-lucide="check-circle"></i><span>Looking good — you have used ' + Math.round(pct) +
+      '% of your ' + Store.money(budget) + ' monthly budget.</span></div>';
   }
-  function card(p) { var time=p.time || p.timeOfDay || ''; return '<article class="day-card"><img class="cup-sticker" src="'+imageFor(p)+'" alt="'+p.drink+'" onerror="this.onerror=null;this.src=\''+imageFallback+'\'"><div><strong>'+p.drink+'</strong><small>'+(time ? time+' · ' : '')+(p.category||'Coffee')+'<br>'+Store.money(p.price)+'</small></div></article>'; }
-  function renderVisual(rows) {
-    var title=document.getElementById('visual-title');
-    document.getElementById('month-view-switch').style.display=period==='month'?'flex':'none';
-    if(period==='day') { title.textContent='Cups for this day'; visual.innerHTML=rows.length?'<div class="day-cards">'+rows.map(card).join('')+'</div>':'<div class="empty-state">No cups logged for this day yet.</div>'; return; }
-    if(period==='week') { title.textContent='Cups this week'; visual.innerHTML=rows.length?'<div class="day-cards">'+rows.map(card).join('')+'</div>':'<div class="empty-state">No cups logged this week yet.</div>'; return; }
-    if(period==='year') {
-      title.textContent='Year in Coffee'; var html='<div class="year-grid">';
-      for(var m=0;m<12;m++){var list=all.filter(function(p){var d=localDate(p.date);return d.getFullYear()===anchor.getFullYear()&&d.getMonth()===m;});var spend=list.reduce(function(s,p){return s+p.price;},0);html+='<button class="year-month" data-month="'+m+'"><strong>'+new Date(anchor.getFullYear(),m,1).toLocaleDateString('en-MY',{month:'long'})+'</strong><span>'+list.length+' cups · '+Store.money(spend)+'</span></button>';}
-      visual.innerHTML=html+'</div>';visual.querySelectorAll('[data-month]').forEach(function(b){b.addEventListener('click',function(){anchor.setMonth(Number(b.dataset.month));period='month';view='calendar';setTabs();render();});});return;
+
+  /* Weekly trend (weeks 1–5 of the month) */
+  var weeks = [0, 0, 0, 0, 0];
+  list.forEach(function (p) {
+    var day = parseInt(p.date.slice(-2), 10);
+    weeks[Math.min(Math.floor((day - 1) / 7), 4)]++;
+  });
+
+  var navy = '#1A2B49', gold = '#D4A373', muted = '#6B7A99';
+  Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+  Chart.defaults.color = muted;
+
+  new Chart(document.getElementById('chart-trend'), {
+    type: 'bar',
+    data: {
+      labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'],
+      datasets: [{
+        label: 'Cups', data: weeks,
+        backgroundColor: gold, hoverBackgroundColor: navy,
+        borderRadius: 10, maxBarThickness: 44
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#EEF0F4' } }, x: { grid: { display: false } } }
     }
-    title.textContent=view==='collage'?'Your Cup Collage':'Coffee Calendar';
-    if(view==='collage'){visual.innerHTML=rows.length?'<div class="collage-grid">'+rows.map(function(p){return '<img class="cup-sticker" title="'+p.drink+' · '+Store.fmtDate(p.date)+'" src="'+imageFor(p)+'" alt="'+p.drink+'" onerror="this.onerror=null;this.src=\''+imageFallback+'\'">';}).join('')+'</div>':'<div class="empty-state">No cups logged this month yet.</div>';return;}
-    var first=new Date(anchor.getFullYear(),anchor.getMonth(),1), days=new Date(anchor.getFullYear(),anchor.getMonth()+1,0).getDate();
-    var html='<div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="month-grid">';
-    var offset=(first.getDay()+6)%7;for(var x=0;x<offset;x++)html+='<div class="calendar-cell empty"></div>';
-    for(var day=1;day<=days;day++){var dateKey=key(new Date(anchor.getFullYear(),anchor.getMonth(),day));var cups=rows.filter(function(p){return p.date===dateKey;});html+='<button class="calendar-cell'+(cups.length?' has-cups':'')+'" type="button" data-day="'+day+'"><span class="calendar-date">'+day+'</span>'+(cups.length?'<span class="cup-count">'+cups.length+'</span><div class="sticker-row">'+cups.slice(0,2).map(function(p){return '<img class="cup-sticker" src="'+imageFor(p)+'" alt="'+p.drink+'" onerror="this.onerror=null;this.src=\''+imageFallback+'\'">';}).join('')+'</div>':'')+'</button>';}
-    visual.innerHTML=html+'</div>';visual.querySelectorAll('[data-day]').forEach(function(b){b.addEventListener('click',function(){anchor.setDate(Number(b.dataset.day));period='day';setTabs();render();});});
-  }
-  function render() {
-    all=Store.getPurchases(); document.getElementById('period-label').textContent=label();
-    var rows=all.filter(matchesPeriod); renderVisual(rows);
-    var spend=rows.reduce(function(s,p){return s+p.price;},0);var days=period==='day'?1:period==='week'?7:period==='month'?new Date(anchor.getFullYear(),anchor.getMonth()+1,0).getDate():(new Date(anchor.getFullYear(),11,31)-new Date(anchor.getFullYear(),0,1))/86400000+1;
-    document.getElementById('period-cups').textContent=rows.length;document.getElementById('period-spend').textContent=Store.money(spend);document.getElementById('period-average').textContent=Store.money(spend/days);
-    var now=new Date(),monthRows=all.filter(function(p){var d=localDate(p.date);return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();});var spent=monthRows.reduce(function(s,p){return s+p.price;},0),budget=Store.getBudget(),pct=budget?spent/budget*100:0;
-    document.getElementById('bw-spent').textContent=Store.money(spent);document.getElementById('bw-budget').textContent=Store.money(budget);document.getElementById('bw-pct').textContent=Math.round(pct)+'%';document.getElementById('bw-fill').style.width=Math.min(pct,100)+'%';document.getElementById('bw-left').textContent=Store.money(Math.max(budget-spent,0))+' left';document.getElementById('bw-days').textContent=(new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate())+' days left this month';
-    var user=Store.getUser(),hour=new Date().getHours(),hello=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';document.getElementById('greeting').textContent=hello+', '+user.name.split(' ')[0]+' — here is your coffee at a glance.';
-    lucide.createIcons();
-  }
-  function setTabs(){document.querySelectorAll('#period-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.period===period);});}
-  document.getElementById('period-tabs').addEventListener('click',function(e){var b=e.target.closest('[data-period]');if(!b)return;period=b.dataset.period;view='calendar';setTabs();render();});
-  document.getElementById('month-view-switch').addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(!b)return;view=b.dataset.view;document.querySelectorAll('#month-view-switch button').forEach(function(x){x.classList.toggle('active',x===b);});render();});
-  function move(delta){if(period==='day')anchor.setDate(anchor.getDate()+delta);else if(period==='week')anchor.setDate(anchor.getDate()+delta*7);else if(period==='month')anchor.setMonth(anchor.getMonth()+delta);else anchor.setFullYear(anchor.getFullYear()+delta);render();}
-  document.getElementById('period-prev').addEventListener('click',function(){move(-1);});document.getElementById('period-next').addEventListener('click',function(){move(1);});
-  setTabs();render();
+  });
+
+  /* Category doughnut */
+  var catLabels = [], catData = [];
+  for (var k in t.byCategory) { catLabels.push(k); catData.push(t.byCategory[k]); }
+  var palette = ['#1A2B49', '#D4A373', '#2F9461', '#C6453D', '#6B7A99', '#E0A82E'];
+
+  new Chart(document.getElementById('chart-category'), {
+    type: 'doughnut',
+    data: {
+      labels: catLabels.length ? catLabels : ['No data yet'],
+      datasets: [{ data: catData.length ? catData : [1], backgroundColor: catData.length ? palette : ['#E6E4DC'], borderWidth: 0 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '62%',
+      plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 16 } } }
+    }
+  });
+
+  lucide.createIcons();
 })();
