@@ -1,126 +1,24 @@
-/* history.js — searchable / filterable table with edit & delete modals */
+/* history.js — period-filtered purchase history with search and edit/delete */
 (function () {
   if (!Store.requireAuth()) return;
   App.initShell('history');
-
-  var body = document.getElementById('history-body');
-  var searchEl = document.getElementById('search');
-  var catEl = document.getElementById('filter-category');
-  var monthEl = document.getElementById('filter-month');
-
-  (function fillMonths() {
-    var seen = {};
-    Store.getPurchases().forEach(function (p) {
-      var key = p.date.slice(0, 7);
-      if (!seen[key]) {
-        seen[key] = true;
-        var d = new Date(key + '-01T00:00:00');
-        var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-        var opt = document.createElement('option');
-        opt.value = key;
-        opt.textContent = months[d.getMonth()] + ' ' + d.getFullYear();
-        monthEl.appendChild(opt);
-      }
-    });
-  })();
-
-  function imgUrl(drinkName) {
-    for (var i = 0; i < Store.MENU.length; i++) {
-      if (Store.MENU[i].name === drinkName) return Store.MENU[i].image;
-    }
-    return 'IMS566/ZUS%20IMAGE/images_(2).jpg';
-  }
-
-  function filtered() {
-    var q = searchEl.value.trim().toLowerCase();
-    return Store.getPurchases().filter(function (p) {
-      if (catEl.value && p.category !== catEl.value) return false;
-      if (monthEl.value && p.date.slice(0, 7) !== monthEl.value) return false;
-      if (q && (p.drink + ' ' + (p.notes || '')).toLowerCase().indexOf(q) < 0) return false;
-      return true;
-    });
-  }
-
-  function render() {
-    var rows = filtered();
-    if (!rows.length) {
-      body.innerHTML = '<tr class="empty-row"><td colspan="7">No purchases match your filters. Log your first ZUS cup!</td></tr>';
-      lucide.createIcons();
-      return;
-    }
-    body.innerHTML = rows.map(function (p) {
-      return '<tr data-id="' + p.id + '">' +
-        '<td><div class="drink-cell"><img class="drink-thumb" src="' + imgUrl(p.drink) + '" alt="" onerror="this.style.visibility=\'hidden\'" />' + p.drink + '</div></td>' +
-        '<td><span class="badge">' + p.category + '</span></td>' +
-        '<td><span class="size-pill">' + p.size + '</span></td>' +
-        '<td style="font-weight:800;">' + Store.money(p.price) + '</td>' +
-        '<td>' + Store.fmtDate(p.date) + '</td>' +
-        '<td style="color:var(--muted); max-width:220px;">' + (p.notes || '—') + '</td>' +
-        '<td><div class="row-actions" style="justify-content:flex-end;">' +
-        '<button class="icon-btn edit" title="Edit" data-act="edit"><i data-lucide="pencil"></i></button>' +
-        '<button class="icon-btn del" title="Delete" data-act="del"><i data-lucide="trash-2"></i></button>' +
-        '</div></td></tr>';
-    }).join('');
-    lucide.createIcons();
-  }
-
-  var editBackdrop = document.getElementById('edit-backdrop');
-  var editingId = null;
-
-  body.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-act]');
-    if (!btn) return;
-    var id = btn.closest('tr').dataset.id;
-    var p = Store.getPurchases().find(function (x) { return x.id === id; });
-    if (!p) return;
-
-    if (btn.dataset.act === 'edit') {
-      editingId = id;
-      document.getElementById('e-drink').value = p.drink;
-      document.getElementById('e-category').value = p.category;
-      document.getElementById('e-size').value = p.size;
-      document.getElementById('e-price').value = p.price.toFixed(2);
-      document.getElementById('e-date').value = p.date;
-      document.getElementById('e-notes').value = p.notes || '';
-      editBackdrop.style.display = 'grid';
-    } else if (btn.dataset.act === 'del') {
-      editingId = id;
-      document.getElementById('del-msg').textContent = '"' + p.drink + '" (' + Store.fmtDate(p.date) + ') will be permanently removed from your history.';
-      document.getElementById('del-backdrop').style.display = 'grid';
-    }
-  });
-
-  document.getElementById('edit-cancel').addEventListener('click', function () { editBackdrop.style.display = 'none'; });
-  document.getElementById('edit-form').addEventListener('submit', function (e) {
-    e.preventEvent();
-    var price = parseFloat(document.getElementById('e-price').value);
-    if (isNaN(price) || price < 0) { App.toast('Please enter a valid price.', 'error'); return; }
-    Store.updatePurchase(editingId, {
-      drink: document.getElementById('e-drink').value.trim() || 'Drink',
-      category: document.getElementById('e-category').value.trim() || 'Coffee',
-      size: document.getElementById('e-size').value,
-      price: price,
-      date: document.getElementById('e-date').value,
-      notes: document.getElementById('e-notes').value.trim()
-    });
-    editBackdrop.style.display = 'none';
-    render();
-    App.toast('Purchase updated.');
-  });
-
-  var delBackdrop = document.getElementById('del-backdrop');
-  document.getElementById('del-cancel').addEventListener('click', function () { delBackdrop.style.display = 'none'; });
-  document.getElementById('del-confirm').addEventListener('click', function () {
-    Store.deletePurchase(editingId);
-    delBackdrop.style.display = 'none';
-    render();
-    App.toast('Purchase deleted.');
-  });
-
-  searchEl.addEventListener('input', render);
-  catEl.addEventListener('change', render);
-  monthEl.addEventListener('change', render);
-
-  render();
-  lucide.createIcons();
+  var body=document.getElementById('history-body'), searchEl=document.getElementById('search'), catEl=document.getElementById('filter-category');
+  var period='month', anchor=new Date();anchor.setHours(0,0,0,0);var editingId=null;
+  var editBackdrop=document.getElementById('edit-backdrop'),delBackdrop=document.getElementById('del-backdrop');
+  function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function imgFor(p){var m=Store.MENU.find(function(x){return x.name===p.drink;});return m&&m.image?m.image:'IMS566/ZUS%20IMAGE/images_(2).jpg';}
+  function periodLabel(){if(period==='day')return anchor.toLocaleDateString('en-MY',{month:'short',day:'numeric',year:'numeric'});if(period==='week'){var s=new Date(anchor);s.setDate(s.getDate()-((s.getDay()+6)%7));var e=new Date(s);e.setDate(e.getDate()+6);return s.toLocaleDateString('en-MY',{day:'numeric',month:'short'})+' – '+e.toLocaleDateString('en-MY',{day:'numeric',month:'short',year:'numeric'});}if(period==='month')return anchor.toLocaleDateString('en-MY',{month:'short',year:'numeric'});return String(anchor.getFullYear());}
+  function inPeriod(p){var d=new Date(p.date+'T00:00:00');if(period==='day')return p.date===key(anchor);if(period==='week'){var s=new Date(anchor);s.setDate(s.getDate()-((s.getDay()+6)%7));var e=new Date(s);e.setDate(e.getDate()+7);return d>=s&&d<e;}if(period==='month')return d.getFullYear()===anchor.getFullYear()&&d.getMonth()===anchor.getMonth();return d.getFullYear()===anchor.getFullYear();}
+  function render(){var q=searchEl.value.trim().toLowerCase();var rows=Store.getPurchases().filter(function(p){return inPeriod(p)&&(!catEl.value||p.category===catEl.value)&&(!q||(p.drink+' '+(p.notes||'')).toLowerCase().indexOf(q)>=0);});
+    document.getElementById('period-label').textContent=periodLabel();document.getElementById('history-cups').textContent=rows.length;document.getElementById('history-spend').textContent=Store.money(rows.reduce(function(s,p){return s+p.price;},0));
+    if(!rows.length){body.innerHTML='<div class="history-empty">No purchases logged for this period. Try another date or log your first cup.</div>';return;}
+    body.innerHTML=rows.map(function(p){var time=p.time||p.timeOfDay||'';return '<article class="history-card" data-id="'+p.id+'"><img src="'+imgFor(p)+'" alt="'+p.drink+'" loading="lazy" onerror="this.onerror=null;this.src=\'IMS566/ZUS%20IMAGE/images_(2).jpg\'"><div><div class="history-name">'+p.drink+'</div><div class="history-meta"><span class="badge">'+(p.category||'Coffee')+'</span> <span class="size-pill">'+(p.size||'')+'</span></div></div><div class="history-price">'+Store.money(p.price)+'</div><div class="history-date">'+Store.fmtDate(p.date)+(time?' · '+time:'')+'</div><div class="row-actions"><button class="icon-btn edit" title="Edit" data-act="edit"><i data-lucide="pencil"></i></button><button class="icon-btn del" title="Delete" data-act="del"><i data-lucide="trash-2"></i></button></div></article>';}).join('');lucide.createIcons();}
+  function setTabs(){document.querySelectorAll('#period-tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.period===period);});}
+  document.getElementById('period-tabs').addEventListener('click',function(e){var b=e.target.closest('[data-period]');if(!b)return;period=b.dataset.period;setTabs();render();});
+  function move(n){if(period==='day')anchor.setDate(anchor.getDate()+n);else if(period==='week')anchor.setDate(anchor.getDate()+n*7);else if(period==='month')anchor.setMonth(anchor.getMonth()+n);else anchor.setFullYear(anchor.getFullYear()+n);render();}
+  document.getElementById('period-prev').addEventListener('click',function(){move(-1);});document.getElementById('period-next').addEventListener('click',function(){move(1);});searchEl.addEventListener('input',render);catEl.addEventListener('change',render);
+  body.addEventListener('click',function(e){var btn=e.target.closest('[data-act]');if(!btn)return;var id=btn.closest('[data-id]').dataset.id,p=Store.getPurchases().find(function(x){return x.id===id;});if(!p)return;editingId=id;if(btn.dataset.act==='edit'){document.getElementById('e-drink').value=p.drink;document.getElementById('e-category').value=p.category;document.getElementById('e-size').value=p.size;document.getElementById('e-price').value=Number(p.price).toFixed(2);document.getElementById('e-date').value=p.date;document.getElementById('e-notes').value=p.notes||'';editBackdrop.style.display='grid';}else{document.getElementById('del-msg').textContent='"'+p.drink+'" ('+Store.fmtDate(p.date)+') will be permanently removed from your history.';delBackdrop.style.display='grid';}});
+  document.getElementById('edit-cancel').addEventListener('click',function(){editBackdrop.style.display='none';});document.getElementById('edit-form').addEventListener('submit',function(e){e.preventDefault();var price=parseFloat(document.getElementById('e-price').value);if(!Number.isFinite(price)||price<0){App.toast('Please enter a valid price.','error');return;}Store.updatePurchase(editingId,{drink:document.getElementById('e-drink').value.trim()||'Drink',category:document.getElementById('e-category').value.trim()||'Coffee',size:document.getElementById('e-size').value,price:price,date:document.getElementById('e-date').value,notes:document.getElementById('e-notes').value.trim()});editBackdrop.style.display='none';render();App.toast('Purchase updated.');});
+  document.getElementById('del-cancel').addEventListener('click',function(){delBackdrop.style.display='none';});document.getElementById('del-confirm').addEventListener('click',function(){Store.deletePurchase(editingId);delBackdrop.style.display='none';render();App.toast('Purchase deleted.');});
+  setTabs();render();lucide.createIcons();
 })();
