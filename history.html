@@ -9,6 +9,71 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="history-page.css" />
+  <style>
+    .history-visual { margin: 22px 0 30px; padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .history-visual-toolbar, .history-visual-nav, .history-visual-tabs { display: flex; align-items: center; gap: 8px; }
+    .history-visual-toolbar { justify-content: space-between; flex-wrap: wrap; }
+    .history-visual-tabs { padding: 4px; background: var(--cream); border-radius: 12px; }
+    .history-visual button { font: inherit; cursor: pointer; }
+    .history-visual-tabs button, .history-view-tabs button { padding: 9px 13px; color: var(--muted); font-weight: 700; border: 0; border-radius: 9px; background: transparent; }
+    .history-visual-tabs button.active, .history-view-tabs button.active { color: #fff; background: var(--navy); }
+    .history-visual-nav button { width: 40px; height: 40px; color: var(--navy); background: var(--white); border: 1px solid var(--line); border-radius: 11px; font-size: 20px; }
+    .history-visual-nav strong { min-width: 185px; text-align: center; }
+    .history-view-tabs { display: flex; justify-content: center; gap: 5px; width: max-content; margin: 16px auto 0; padding: 4px; background: var(--cream); border-radius: 12px; }
+    .history-visual-heading { margin-top: 20px; }
+    .history-visual-heading h2 { margin: 0 0 4px; color: var(--navy); font-size: 20px; }
+    .history-visual-heading p { margin: 0; color: var(--muted); }
+    .history-visual-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .history-visual-stat { padding: 13px 15px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+    .history-visual-stat span, .history-visual-stat strong { display: block; }
+    .history-visual-stat span { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .history-visual-stat strong { margin-top: 3px; color: var(--navy); font-size: 18px; }
+    .coffee-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; margin-top: 18px; }
+    .calendar-weekday { padding: 7px 0; color: var(--muted); font-size: 12px; font-weight: 800; text-align: center; }
+    .calendar-day { position: relative; min-height: 84px; padding: 7px; overflow: hidden; color: var(--navy); background: var(--white); border: 1px solid var(--line); border-radius: 11px; }
+    .calendar-day.is-empty { min-height: 20px; background: transparent; border-color: transparent; }
+    button.calendar-day.has-cups { background: #fcf8f3; border-color: var(--gold); }
+    .calendar-date { position: absolute; right: 7px; bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 800; }
+    .calendar-date.muted { opacity: .7; }
+    .calendar-cup-wrap { display: block; width: 42px; height: 42px; }
+    .calendar-sticker, .week-sticker { width: 42px; height: 42px; object-fit: cover; background: var(--cream); border-radius: 9px; }
+    .calendar-count { position: absolute; top: 4px; right: 4px; padding: 2px 6px; color: white; background: var(--navy); border-radius: 99px; font-size: 10px; font-weight: 800; }
+    .calendar-dot { display: block; width: 6px; height: 6px; margin: 20px auto 0; background: var(--line); border-radius: 50%; }
+    .cup-collage-grid, .cup-day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+    .history-cup-card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 13px; }
+    .history-cup-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--cream); }
+    .history-cup-card-info { padding: 10px 12px; }
+    .history-cup-card-info strong, .history-cup-card-info span { display: block; }
+    .history-cup-card-info span { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; margin-top: 18px; }
+    .week-day-card { display: flex; min-height: 150px; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 7px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+    .week-day-card.has-cups { background: #fcf8f3; border-color: var(--gold); }
+    .week-day-card > div strong, .week-day-card > div span { display: block; }
+    .week-day-card > div span { margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .week-day-card b { font-size: 12px; }
+    .year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-top: 18px; }
+    .year-month-card { display: grid; gap: 5px; padding: 13px; text-align: left; color: var(--navy); background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+    .year-month-card.has-cups { background: #fcf8f3; border-color: var(--gold); }
+    .year-month-card > span:first-child { color: var(--muted); font-size: 12px; font-weight: 800; }
+    .year-month-card small { color: var(--muted); }
+    .year-bar { height: 5px; overflow: hidden; background: var(--cream); border-radius: 99px; }
+    .year-bar i { display: block; height: 100%; background: var(--gold); border-radius: inherit; }
+    .history-visual-empty { grid-column: 1 / -1; padding: 28px; color: var(--muted); text-align: center; background: var(--paper); border-radius: 12px; }
+    @media (max-width: 700px) {
+      .history-visual { padding: 14px; }
+      .history-visual-tabs { width: 100%; justify-content: space-between; }
+      .history-visual-tabs button { padding: 8px 9px; }
+      .history-visual-nav { width: 100%; justify-content: center; }
+      .history-visual-nav strong { min-width: 0; }
+      .history-visual-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .history-visual-stat:last-child { grid-column: 1 / -1; }
+      .coffee-calendar { gap: 3px; }
+      .calendar-day { min-height: 58px; padding: 4px; }
+      .calendar-cup-wrap, .calendar-sticker { width: 27px; height: 27px; }
+      .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body>
   <div id="navbar-host"></div>
@@ -48,6 +113,37 @@
         <div><strong id="history-total-cups">0</strong><span>Total Cups</span></div>
         <div><strong id="history-total-spend">RM 0.00</strong><span>Total Spend</span></div>
       </div>
+    </section>
+
+    <section class="history-visual" aria-label="Visual purchase history">
+      <div class="history-visual-toolbar">
+        <div class="history-visual-tabs" id="history-visual-period-tabs">
+          <button class="active" data-period="month" type="button">Month</button>
+          <button data-period="week" type="button">Week</button>
+          <button data-period="day" type="button">Day</button>
+          <button data-period="year" type="button">Year</button>
+        </div>
+        <div class="history-visual-nav">
+          <button id="history-visual-prev" type="button" aria-label="Previous period">‹</button>
+          <strong id="history-visual-label"></strong>
+          <button id="history-visual-next" type="button" aria-label="Next period">›</button>
+          <button class="btn ghost sm" id="history-visual-today" type="button">Today</button>
+        </div>
+      </div>
+      <div class="history-view-tabs" id="history-view-tabs">
+        <button class="active" data-view="calendar" type="button">Calendar</button>
+        <button data-view="collage" type="button">Cup collage</button>
+      </div>
+      <div class="history-visual-heading">
+        <h2 id="history-visual-title"></h2>
+        <p id="history-visual-subtitle"></p>
+      </div>
+      <div class="history-visual-stats" aria-live="polite">
+        <div class="history-visual-stat"><span>Selected-period cups</span><strong id="history-visual-cups">0</strong></div>
+        <div class="history-visual-stat"><span>Total spend</span><strong id="history-visual-spend">RM 0.00</strong></div>
+        <div class="history-visual-stat"><span>Average cups per day</span><strong id="history-visual-average">0.0</strong></div>
+      </div>
+      <div id="history-visual-content"></div>
     </section>
 
     <div class="toolbar">
@@ -114,5 +210,6 @@
   <script src="store.js"></script>
   <script src="app.js"></script>
   <script src="history.js"></script>
+  <script src="history-visual.js"></script>
 </body>
 </html>
