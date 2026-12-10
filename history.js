@@ -4,9 +4,53 @@
   App.initShell('history');
   lucide.createIcons();
 
+  var Period = {
+    filter: function (purchases, mode, cursor) {
+      return purchases.filter(function (purchase) {
+        if (!purchase.date) return false;
+        var date = new Date(purchase.date + 'T00:00:00');
+        if (isNaN(date.getTime())) return false;
+
+        if (mode === 'day') {
+          return date.getFullYear() === cursor.getFullYear() &&
+            date.getMonth() === cursor.getMonth() &&
+            date.getDate() === cursor.getDate();
+        }
+        if (mode === 'week') {
+          var start = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+          start.setDate(start.getDate() - start.getDay());
+          start.setHours(0, 0, 0, 0);
+          var end = new Date(start);
+          end.setDate(end.getDate() + 7);
+          return date >= start && date < end;
+        }
+        if (mode === 'year') return date.getFullYear() === cursor.getFullYear();
+        return date.getFullYear() === cursor.getFullYear() && date.getMonth() === cursor.getMonth();
+      });
+    },
+    label: function (mode, cursor) {
+      var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      if (mode === 'day') return cursor.getDate() + ' ' + months[cursor.getMonth()] + ' ' + cursor.getFullYear();
+      if (mode === 'week') {
+        var start = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+        start.setDate(start.getDate() - start.getDay());
+        var end = new Date(start); end.setDate(end.getDate() + 6);
+        return start.getDate() + '–' + end.getDate() + ' ' + months[end.getMonth()] + ' ' + end.getFullYear();
+      }
+      if (mode === 'year') return String(cursor.getFullYear());
+      return months[cursor.getMonth()] + ' ' + cursor.getFullYear();
+    },
+    shift: function (cursor, mode, amount) {
+      if (mode === 'day') return new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + amount);
+      if (mode === 'week') return new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + amount * 7);
+      if (mode === 'year') return new Date(cursor.getFullYear() + amount, 0, 1);
+      return new Date(cursor.getFullYear(), cursor.getMonth() + amount, 1);
+    }
+  };
+
   var mode = 'month';
   var cursor = new Date();
-  var fallbackImage = '/images_(2).jpg';
+  var fallbackImage = 'IMS566/ZUS%20IMAGE/images_(2).jpg';
   var body = document.getElementById('history-body');
   var searchEl = document.getElementById('search');
   var catEl = document.getElementById('filter-category');
@@ -63,7 +107,7 @@
       var time = purchase.time ? escapeHTML(purchase.time) : 'Time not recorded';
       var serve = purchase.temperature || purchase.size || 'Regular';
       return '<tr data-id="' + escapeHTML(purchase.id) + '">' +
-        '<td><div class="drink-cell"><img class="drink-thumb" src="' + imgUrl(purchase.drink) + '" alt="' + escapeHTML(purchase.drink) + '" onerror="this.onerror=null;this.src=\'' + fallbackImage + '\';" />' + escapeHTML(purchase.drink) + '</div></td>' +
+        '<td><div class="drink-cell"><img class="drink-thumb" src="' + imgUrl(purchase.drink) + '" alt="' + escapeHTML(purchase.drink) + '" onerror="this.onerror=null;this.src=\'' + fallbackImage + '\';" /><strong>' + escapeHTML(purchase.drink) + '</strong></div></td>' +
         '<td><span class="badge">' + escapeHTML(purchase.category || 'Coffee') + '</span></td>' +
         '<td><div class="history-date">' + escapeHTML(Store.fmtDate(purchase.date)) + '<small>' + time + '</small></div></td>' +
         '<td><span class="size-pill">' + escapeHTML(serve) + '</span></td>' +
