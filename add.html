@@ -3,37 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> Add Purchase — ZUS Coffee Tracker</title>
+  <title>Add Purchase — ZUS Coffee Tracker</title>
   <link rel="icon" type="image/jpeg" href="IMS566/ZUS%20IMAGE/images_(1).jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .menu-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .menu-head .card-sub { margin:4px 0 0; }
+    .add-drink-modal { max-width:640px; max-height:calc(100vh - 40px); overflow-y:auto; }
+    .img-tabs { display:flex; gap:8px; margin:10px 0; }
+    .img-tab { border:1.5px solid var(--line); background:#fff; color:var(--navy); border-radius:10px; padding:8px 12px; font:700 13px var(--font); cursor:pointer; }
+    .img-tab.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .nd-thumb-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-height:220px; overflow:auto; }
+    .nd-thumb { border:2px solid var(--line); border-radius:10px; background:#fff; padding:3px; cursor:pointer; overflow:hidden; }
+    .nd-thumb.selected { border-color:var(--gold); box-shadow:0 0 0 2px rgba(212,163,115,.25); }
+    .nd-thumb img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:7px; display:block; }
+    .nd-preview-wrap { display:flex; align-items:center; gap:12px; padding:12px; background:var(--cream); border-radius:12px; margin:14px 0; }
+    .nd-preview-wrap img { width:72px; height:72px; object-fit:cover; border-radius:11px; }
+    .nd-temp-options { display:flex; flex-wrap:wrap; gap:12px; align-items:center; min-height:42px; }
+    .nd-temp-options label { display:inline-flex; align-items:center; gap:6px; font-weight:600; cursor:pointer; }
+    .upload-drop { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; min-height:110px; padding:18px; border:1.5px dashed var(--gold); border-radius:12px; background:var(--cream); text-align:center; cursor:pointer; }
+    .upload-drop small { color:var(--muted); }
+    @media(max-width:700px) { .nd-thumb-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  </style>
 </head>
 <body>
   <div id="navbar-host"></div>
+
   <main class="page">
-    <div class="page-head"><div><h1>Add Purchase</h1><p class="sub">Log your ZUS Coffee order — pick a drink, set the size and price.</p></div><a class="btn ghost" href="history.html"><i data-lucide="clipboard-list"></i>View History</a></div>
-    <div class="grid-38">
-      <div class="card" style="position:sticky; top:90px;"><h3><i data-lucide="cup-soda"></i>ZUS Menu</h3><p class="card-sub">Tap a drink to auto-fill the form.</p><div class="menu-grid" id="menu-grid"></div></div>
+    <div class="page-head">
       <div>
-        <div class="preview-card" id="preview-card" style="margin-bottom:18px;"><img id="pv-img" src="IMS566/ZUS%20IMAGE/images_(2).jpg" alt="Drink preview" /><div><span class="badge" id="pv-badge" style="margin-bottom:6px;"><i data-lucide="tag"></i>Latte</span><div class="pv-name" id="pv-name">Select a drink</div><div class="pv-price" id="pv-price">RM 0.00</div><div class="pv-meta" id="pv-meta">Auto-calculated from the menu — adjust below if needed.</div></div></div>
-        <div class="card"><h3><i data-lucide="pencil-line"></i>Order Details</h3><p class="card-sub">All fields marked required must be filled.</p>
-          <form id="purchase-form" novalidate><div class="form-grid">
-            <div class="field span-2"><label for="f-drink">Drink Name *</label><select id="f-drink" required></select></div>
-            <div class="field"><label for="f-category">Category *</label><input type="text" id="f-category" readonly /></div>
-            <div class="form-group" id="flavour-group" style="display:none; margin-top:12px;"><label class="form-label">Flavour</label><div id="flavour-options" style="display:flex; gap:8px; flex-wrap:wrap;"></div></div>
-            <div class="form-group" id="beans-group" style="display:none; margin-top:12px;"><label class="form-label">Coffee Beans</label><div id="beans-options" style="display:flex; gap:8px; flex-wrap:wrap;"></div></div>
-            <div class="field"><label for="f-price">Price (RM) *</label><input type="number" id="f-price" step="0.10" min="0" required /></div>
-            <div class="field"><label for="f-date">Date *</label><input type="date" id="f-date" required /></div>
-            <div class="field span-2"><label for="f-size">Size / temperature</label><select id="f-size"></select></div>
-            <div class="field span-2"><label for="f-notes">Notes (optional)</label><textarea id="f-notes" rows="3" placeholder="e.g. Extra shot, oat milk, less sugar…"></textarea></div>
-          </div><div style="display:flex; gap:10px; margin-top:20px; flex-wrap:wrap;"><button type="submit" class="btn gold"><i data-lucide="check"></i>Save Purchase</button><button type="reset" class="btn ghost"><i data-lucide="rotate-ccw"></i>Reset</button></div></form>
+        <h1>Add Purchase</h1>
+        <p class="sub">Log your ZUS Coffee order — pick a drink, set the options and price.</p>
+      </div>
+      <a class="btn ghost" href="history.html"><i data-lucide="clipboard-list"></i>View History</a>
+    </div>
+
+    <div class="grid-38">
+      <div class="card" style="position:sticky; top:90px;">
+        <div class="menu-head">
+          <div><h3><i data-lucide="cup-soda"></i>ZUS Menu</h3><p class="card-sub">Tap a drink to auto-fill the form.</p></div>
+          <button type="button" class="btn gold sm" id="open-add-drink"><i data-lucide="plus"></i>Add New Drink</button>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+
+      <div>
+        <div class="preview-card" id="preview-card" style="margin-bottom:18px;">
+          <img id="pv-img" src="IMS566/ZUS%20IMAGE/spanish_latte.png" alt="Drink preview" />
+          <div>
+            <span class="badge" id="pv-badge" style="margin-bottom:6px;"><i data-lucide="tag"></i>Signature</span>
+            <div class="pv-name" id="pv-name">Select a drink</div>
+            <div class="pv-price" id="pv-price">RM 0.00</div>
+            <div class="pv-meta" id="pv-meta">Auto-calculated from the menu — adjust below if needed.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><i data-lucide="pencil-line"></i>Order Details</h3>
+          <p class="card-sub">All fields marked required must be filled.</p>
+          <form id="purchase-form" novalidate>
+            <div class="form-grid">
+              <div class="field span-2"><label for="f-drink">Drink Name *</label><select id="f-drink" required></select></div>
+              <div class="field"><label for="f-category">Category *</label><input type="text" id="f-category" readonly /></div>
+              <div class="field" id="temp-group" style="display:none;">
+                <label>Temperature</label>
+                <div id="temp-options" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;"></div>
+              </div>
+              <div class="field" id="flavour-group" style="display:none;">
+                <label>Flavour</label>
+                <div id="flavour-options" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;"></div>
+              </div>
+              <div class="field" id="beans-group" style="display:none;">
+                <label>Coffee Beans</label>
+                <div id="beans-options" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;"></div>
+              </div>
+              <div class="field"><label for="f-price">Price (RM) *</label><input type="number" id="f-price" step="0.10" min="0" required /></div>
+              <div class="field"><label for="f-date">Date *</label><input type="date" id="f-date" required /></div>
+              <div class="field span-2"><label for="f-notes">Notes (optional)</label><textarea id="f-notes" rows="3" placeholder="e.g. Extra shot, oat milk, less sugar…"></textarea></div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+              <button type="submit" class="btn gold"><i data-lucide="check"></i>Save Purchase</button>
+              <button type="reset" class="btn ghost"><i data-lucide="rotate-ccw"></i>Reset</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
   </main>
+
+  <div class="modal-backdrop" id="drink-modal-backdrop" style="display:none;">
+    <div class="modal add-drink-modal">
+      <h3><i data-lucide="cup-soda"></i>Add New Drink</h3>
+      <p>Add a brand-new drink to your ZUS menu. It will appear in the drink picker right away.</p>
+      <form id="drink-form" novalidate>
+        <div class="form-grid" style="margin-top:16px;">
+          <div class="field span-2"><label for="nd-name">Drink Name *</label><input type="text" id="nd-name" placeholder="e.g. Hazelnut Latte" required /></div>
+          <div class="field"><label for="nd-category">Category *</label><select id="nd-category"></select></div>
+          <div class="field"><label for="nd-new-category">Or type a new category</label><input type="text" id="nd-new-category" placeholder="e.g. Seasonal" /></div>
+          <div class="field"><label for="nd-price">Default Price (RM) *</label><input type="number" id="nd-price" step="0.10" min="0" placeholder="0.00" required /></div>
+          <div class="field"><label>Serving Option (optional)</label><div class="nd-temp-options"><label><input type="checkbox" name="nd-temp" value="Hot" checked /> Hot</label><label><input type="checkbox" name="nd-temp" value="Iced" checked /> Iced</label></div></div>
+        </div>
+        <div style="margin-top:16px;">
+          <label style="font-size:13px;font-weight:700;color:var(--navy);">Drink Image</label>
+          <div class="img-tabs">
+            <button type="button" class="img-tab active" data-src="gallery"><i data-lucide="images"></i>Choose from gallery</button>
+            <button type="button" class="img-tab" data-src="upload"><i data-lucide="upload"></i>Upload photo</button>
+          </div>
+          <div id="img-panel-gallery"><div class="nd-thumb-grid" id="nd-thumb-grid"></div></div>
+          <div id="img-panel-upload" style="display:none;">
+            <label class="upload-drop" for="nd-upload"><i data-lucide="image-plus"></i><span>Click to choose a photo from your device</span><small>PNG or JPG — resized and saved in your browser.</small></label>
+            <input type="file" id="nd-upload" accept="image/*" hidden />
+          </div>
+          <div class="nd-preview-wrap"><img id="nd-preview" src="IMS566/ZUS%20IMAGE/images_(2).jpg" alt="Drink image preview" /><div><strong id="nd-preview-label">No image selected</strong><p>Choose an image or use the fallback cup photo.</p><button type="button" class="btn ghost sm" id="nd-clear-image" style="margin-top:6px;"><i data-lucide="x"></i>Reset image</button></div></div>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn ghost" id="drink-cancel"><i data-lucide="x"></i>Cancel</button><button type="submit" class="btn gold"><i data-lucide="check"></i>Save Drink</button></div>
+      </form>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/lucide@0.446.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="store.js"></script><script src="app.js"></script><script src="add.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script src="add.js"></script>
 </body>
 </html>
